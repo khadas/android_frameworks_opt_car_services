@@ -58,6 +58,7 @@ package com.android.server.wm {
     method public com.android.server.wm.TaskDisplayAreaWrapper getHandoverTaskDisplayArea();
     method public int getUserId();
     method public boolean isDisplayTrusted();
+    method public boolean isNewTask();
     method public boolean isNoDisplay();
   }
 

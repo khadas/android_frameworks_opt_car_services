@@ -20,6 +20,7 @@ import android.annotation.Nullable;
 import android.annotation.SystemApi;
 import android.car.builtin.annotation.PlatformVersion;
 import android.content.ComponentName;
+import android.content.Intent;
 import android.content.pm.ActivityInfo;
 
 import com.android.annotation.AddedIn;
@@ -113,6 +114,14 @@ public final class ActivityRecordWrapper {
     @AddedIn(PlatformVersion.TIRAMISU_0)
     public boolean isDisplayTrusted() {
         return mActivityRecord.getDisplayContent().isTrusted();
+    }
+
+    /**
+     * Returns whether Activity is launched in a new task.
+     */
+    @AddedIn(PlatformVersion.UPSIDE_DOWN_CAKE_0)
+    public boolean isNewTask() {
+        return (mActivityRecord.intent.getFlags() & Intent.FLAG_ACTIVITY_NEW_TASK) != 0;
     }
 
     @Override

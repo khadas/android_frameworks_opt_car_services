@@ -397,8 +397,14 @@ public final class CarLaunchParamsModifierUpdatableImpl
                 if (DBG) Slogf.d(TAG, "The display is assigned for the user");
                 break decision;
             }
-            targetDisplayArea = getAlternativeDisplayAreaForPassengerLocked(
-                    userId, activity, request);
+            targetDisplayArea =
+                    getAlternativeDisplayAreaForPassengerLocked(userId, activity, request);
+            if (activity != null && !activity.isNewTask()
+                && task != null && task.getTaskDisplayArea() != null
+                && targetDisplayArea != task.getTaskDisplayArea()) {
+                targetDisplayArea = task.getTaskDisplayArea();
+                if (DBG) Slogf.i(TAG, "targetDisplayArea is null, get originalDisplayArea from task.getTaskDisplayArea!");
+            }
         }
         if (targetDisplayArea != null && originalDisplayArea != targetDisplayArea) {
             Slogf.i(TAG, "Changed launching display, user:%d requested display area:%s"
