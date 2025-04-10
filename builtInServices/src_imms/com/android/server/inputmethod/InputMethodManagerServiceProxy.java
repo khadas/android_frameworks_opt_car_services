@@ -1129,5 +1129,20 @@ public final class InputMethodManagerServiceProxy extends IInputMethodManager.St
             InputMethodManagerInternal immi = getLocalServiceForUser(callingUserId);
             immi.switchKeyboardLayout(direction);
         }
+
+        /**
+         * Returns true if any InputConnection is currently active.
+         */
+        @Override
+        public boolean isAnyInputConnectionActive() {
+            final int uid = Binder.getCallingUid();
+            final int callingUserId = UserHandle.getUserId(uid);
+            if (DBG) {
+                Slogf.d(mImmiTag, "User {%d} invoking isAnyInputConnectionActive",
+                        callingUserId);
+            }
+            InputMethodManagerInternal immi = getLocalServiceForUser(callingUserId);
+            return immi.isAnyInputConnectionActive();
+        }
     }
 }
